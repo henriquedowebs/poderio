@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pode Rio Audiovisual - Wireframe Estrutural</title>
+
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+  <style>
+    /* Lo-fi Wireframe — design tokens */
+    :root {
+      /* color */
+      --color-bg: #fafafa;
+      --color-surface: #ffffff;
+      --color-surface-strong: #f0f0f0;
+      --color-border: #9a9a9a;
+      --color-text: #333333;
+      --color-text-muted: #7a7a7a;
+      --color-primary: #6b6b6b;
+      --color-accent: #ff5a36;
+      /* Laranja conforme Hero CTA */
+      --color-placeholder: #cfcfcf;
+      /* radius */
+      --radius-sm: 2px;
+      --radius-md: 3px;
+      --radius-lg: 4px;
+      --radius-pill: 999px;
+      /* font */
+      --font-sans: 'Helvetica Neue', Arial, sans-serif;
+      /* space */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-6: 24px;
+      --space-8: 32px;
+      /* ease */
+      --ease-standard: ease;
+      /* extra */
+      --dashed-outline: 1.5px dashed var(--color-border);
+      --x-image-pattern: none;
+      --sketch-jitter: rotate(-0.2deg);
+    }
+
+    body {
+      margin: 0;
+      color: var(--color-text);
+      font-family: var(--font-sans);
+      background: var(--color-bg);
+    }
+
+    .nav {
+      display: flex;
+      gap: var(--space-4);
+      align-items: center;
+      padding: var(--space-3) var(--space-6);
+      background: var(--color-surface);
+      border-bottom: var(--dashed-outline);
+      justify-content: space-between;
+    }
+
+    .btn {
+      font: 600 1rem/1 var(--font-sans);
+      color: var(--color-text);
+      padding: var(--space-3) var(--space-6);
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-strong);
+      border: var(--dashed-outline);
+      cursor: pointer;
+      transition: background .15s var(--ease-standard);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: #e6e6e6;
+    }
+
+    .btn:active {
+      background: #dedede;
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--color-accent);
+      color: #ffffff;
+      border: 1.5px solid var(--color-accent);
+    }
+
+    .btn--primary:hover {
+      background: #e65130;
+    }
+
+    .btn--outline {
+      background: transparent;
+      border: 1.5px solid var(--color-surface);
+      color: var(--color-surface);
+    }
+
+    .btn--outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .card {
+      background: var(--color-surface);
+      color: var(--color-text);
+      padding: var(--space-6);
+      border: var(--dashed-outline);
+      border-radius: var(--radius-md);
+      position: relative;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      background: var(--x-image-pattern);
+      background-color: var(--color-surface-strong);
+      border: var(--dashed-outline);
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: bold;
+      padding: 20px;
+    }
+
+    .hero-bg-placeholder {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      background: var(--x-image-pattern);
+      background-color: #333;
+      /* Fundo escuro */
+      border-bottom: var(--dashed-outline);
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 20px;
+    }
+
+    .accordion {
+      border: var(--dashed-outline);
+      border-radius: var(--radius-sm);
+      margin-bottom: 10px;
+      background: var(--color-surface);
+    }
+
+    .accordion-header {
+      padding: 15px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .sketchy {
+      transform: var(--sketch-jitter);
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- Header Removido na estrutura anterior, mas mantido um mínimo para logo -->
+  <header class="nav sticky top-0 z-50">
+    <div class="font-bold text-xl tracking-tighter">PODE RIO</div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section (Primeira Dobra) -->
+    <section class="relative min-h-screen flex flex-col justify-center items-center text-center p-6 overflow-hidden">
+      <!-- Fundo (Background): Vídeo showreel com overlay escuro -->
+      <div class="hero-bg-placeholder">
+        <span class="text-white/50 text-sm border border-white/30 px-3 py-1 bg-black/40">[ Fundo: Vídeo Showreel +
+          Overlay Escuro 60% ]</span>
+      </div>
+
+      <!-- Conteúdo Centralizado -->
+      <div class="relative z-10 max-w-4xl mx-auto space-y-6 sketchy">
+        <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight">
+          Produção Audiovisual <span
+            class="text-[var(--color-accent)] underline decoration-dashed underline-offset-8">Ágil</span> para Marcas
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto font-medium">
+          Vídeos corporativos e coberturas de eventos com qualidade cinematográfica e entrega rápida.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center pt-8">
+          <!-- CTA Principal -->
+          <button class="btn btn--primary text-lg px-8 py-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+            </svg>
+            Falar com um Especialista
+          </button>
+          <!-- Secundário -->
+          <button class="btn btn--outline text-lg px-8 py-4">Ver Portfólio</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Seção de Dores & Solução -->
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <!-- Coluna Esquerda -->
+        <div class="space-y-6">
+          <h2 class="text-4xl font-bold leading-tight">Não espere semanas para o vídeo ir ao ar!</h2>
+          <p class="text-lg text-[var(--color-text-muted)]">
+            Sabemos que no mundo dos negócios e das redes sociais, o timing é tudo. Conteúdos demorados perdem o calor
+            do momento e engajamento.
+          </p>
+        </div>
+        <!-- Coluna Direita -->
+        <div class="space-y-8">
+          <div class="img-placeholder rounded-[var(--radius-lg)] shadow-[8px_8px_0_0_#cfcfcf] h-64">
+            [ Foto/Vídeo Curto: Making Of da equipe em ação ]
+          </div>
+          <ul class="space-y-6">
+            <li class="flex gap-4 items-start">
+              <span class="text-2xl">⚡</span>
+              <div>
+                <strong class="text-lg block">Edição Expressa</strong>
+                <span class="text-[var(--color-text-muted)]">Seu conteúdo editado e finalizado em tempo recorde para não
+                  perder o hype.</span>
+              </div>
+            </li>
+            <li class="flex gap-4 items-start">
+              <span class="text-2xl">🎥</span>
+              <div>
+                <strong class="text-lg block">Qualidade Impecável</strong>
+                <span class="text-[var(--color-text-muted)]">Agilidade não significa perder a estética. Entregamos
+                  material com linguagem de cinema.</span>
+              </div>
+            </li>
+            <li class="flex gap-4 items-start">
+              <span class="text-2xl">🤝</span>
+              <div>
+                <strong class="text-lg block">Atendimento Humanizado</strong>
+                <span class="text-[var(--color-text-muted)]">Zero burocracia. Entendemos a sua necessidade e resolvemos
+                  o problema da sua marca com agilidade.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Nossas Especialidades (Serviços) -->
+    <section class="py-24 px-6 bg-[var(--color-surface)] border-y border-dashed border-[var(--color-border)]">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-bold text-center mb-16">Como transformamos a comunicação da sua empresa</h2>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <!-- Card 1 -->
+          <div class="card flex flex-col h-full">
+            <div class="img-placeholder h-40 mb-6">[ Foto: Vídeos Institucionais ]</div>
+            <h3 class="text-xl font-bold mb-3">Vídeos Institucionais</h3>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Fortaleça a imagem do seu negócio apresentando seus
+              valores e estrutura de forma profissional e cativante.</p>
+          </div>
+          <!-- Card 2 -->
+          <div class="card flex flex-col h-full">
+            <div class="img-placeholder h-40 mb-6">[ Foto: Coberturas de Eventos ]</div>
+            <h3 class="text-xl font-bold mb-3">Coberturas de Eventos</h3>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Registramos palestras, congressos e
+              confraternizações captando os momentos-chave e o networking.</p>
+          </div>
+          <!-- Card 3 -->
+          <div class="card flex flex-col h-full">
+            <div class="img-placeholder h-40 mb-6">[ Gif/Vídeo: Ativação de Marcas ]</div>
+            <h3 class="text-xl font-bold mb-3">Ativação de Marcas</h3>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Conteúdo dinâmico e focado em engajamento, ideal
+              para lançamentos e interações diretas com seu público.</p>
+          </div>
+          <!-- Card 4 -->
+          <div class="card flex flex-col h-full">
+            <div class="img-placeholder h-40 mb-6">[ Foto: Mesa de Corte Lives ]</div>
+            <h3 class="text-xl font-bold mb-3">Transmissão ao Vivo</h3>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Conectamos sua marca em tempo real com qualidade
+              impecável de áudio e vídeo, sem quedas ou imprevistos.</p>
+          </div>
+        </div>
+
+        <div class="text-center">
+          <button class="btn btn--primary px-8 py-3">Qual formato sua empresa precisa agora?</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Seção de Diferencial (UVP) -->
+    <section
+      class="py-24 px-6 bg-[#2a2a2a] text-white border-b border-dashed border-[var(--color-border)] text-center relative overflow-hidden">
+      <!-- Elemento Visual Fundo -->
+      <div class="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
+        <div class="text-[20rem] font-bold">24H</div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto sketchy">
+        <h2 class="text-5xl md:text-6xl font-black mb-6 tracking-tighter">ENTREGA RÁPIDA. SEU VÍDEO PRONTO EM ATÉ 24H.
+        </h2>
+        <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-16">Nosso maior compromisso é com a sua urgência.
+          Trabalhamos com um fluxo otimizado em 5 etapas para garantir excelência no menor tempo do mercado.</p>
+
+        <!-- Timeline Passo a Passo -->
+        <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-4">
+          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
+            <div
+              class="w-8 h-8 bg-[var(--color-accent)] text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
+              1</div>
+            <strong class="block mb-2">Briefing</strong>
+            <span class="text-sm text-gray-400">Entendemos sua necessidade a fundo.</span>
+          </div>
+          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
+
+          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
+            <div
+              class="w-8 h-8 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
+              2</div>
+            <strong class="block mb-2">Planejamento</strong>
+            <span class="text-sm text-gray-400">Equipe e equipamentos ideais.</span>
+          </div>
+          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
+
+          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
+            <div
+              class="w-8 h-8 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
+              3</div>
+            <strong class="block mb-2">Captação</strong>
+            <span class="text-sm text-gray-400">Ação no dia do evento.</span>
+          </div>
+          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
+
+          <div
+            class="flex-1 w-full p-4 border border-dashed border-[var(--color-accent)] bg-gray-800 rounded-md relative -mt-2">
+            <div
+              class="w-10 h-10 bg-[var(--color-accent)] text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto shadow-[0_0_15px_var(--color-accent)]">
+              4</div>
+            <strong class="block mb-2 text-[var(--color-accent)]">Edição Expressa</strong>
+            <span class="text-sm text-gray-400">Material direto para ilha de edição.</span>
+          </div>
+          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
+
+          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
+            <div
+              class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
+              5</div>
+            <strong class="block mb-2 text-green-400">Entrega Final</strong>
+            <span class="text-sm text-gray-400">Link seguro no Google Drive.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Social Proof / Portfólio -->
+    <section class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold mb-4">Resultados que falam por si.</h2>
+        <p class="text-xl text-[var(--color-text-muted)]">Aperte o play e veja como grandes marcas já vestiram histórias
+          de impacto.</p>
+      </div>
+
+      <!-- Grid de Vídeos (2x2) -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="img-placeholder aspect-video relative group cursor-pointer">
+          [ Thumbnail Vídeo 1 ]
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+              <div
+                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="img-placeholder aspect-video relative group cursor-pointer">
+          [ Thumbnail Vídeo 2 ]
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+              <div
+                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="img-placeholder aspect-video relative group cursor-pointer">
+          [ Thumbnail Vídeo 3 ]
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+              <div
+                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="img-placeholder aspect-video relative group cursor-pointer">
+          [ Thumbnail Vídeo 4 ]
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
+              <div
+                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ (Dúvidas Frequentes) -->
+    <section class="py-24 px-6 bg-[var(--color-surface)] border-t border-dashed border-[var(--color-border)]">
+      <div class="max-w-5xl mx-auto grid md:grid-cols-5 gap-12 items-start">
+        <!-- Visual de Apoio -->
+        <div class="md:col-span-2">
+          <div class="img-placeholder h-full min-h-[400px] sticky top-24">
+            [ Foto: Equipe conversando com cliente transmitindo confiança ]
+          </div>
+        </div>
+
+        <!-- Accordion FAQ -->
+        <div class="md:col-span-3">
+          <h2 class="text-3xl font-bold mb-8">Dúvidas Frequentes</h2>
+
+          <div class="accordion">
+            <div class="accordion-header">Qual o prazo médio de edição de vídeo? <span>+</span></div>
+          </div>
+          <div class="accordion">
+            <div class="accordion-header">Quanto custa para produzir um vídeo corporativo? <span>+</span></div>
+          </div>
+          <div class="accordion">
+            <div class="accordion-header">Qual a diferença entre produtora e freelancer? <span>+</span></div>
+          </div>
+          <div class="accordion">
+            <div class="accordion-header">O que está incluído na produção audiovisual? <span>+</span></div>
+          </div>
+          <div class="accordion">
+            <div class="accordion-header">Como é feita a entrega do material final? <span>+</span></div>
+          </div>
+          <div class="accordion">
+            <div class="accordion-header">Vocês captam áudio profissional no local? <span>+</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. Footer (Rodapé de Conversão) -->
+  <footer class="bg-[var(--color-text)] text-white py-20 px-6 border-t-[6px] border-[var(--color-accent)]">
+    <div class="max-w-4xl mx-auto text-center space-y-10 sketchy">
+      <h2 class="text-4xl md:text-5xl font-bold">Pronto para dar o play no próximo projeto da sua empresa?</h2>
+
+      <button class="btn btn--primary text-xl px-12 py-5 mx-auto">
+        🚀 Solicitar Orçamento pelo WhatsApp
+      </button>
+
+      <div
+        class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-gray-400 pt-8 border-t border-dashed border-gray-600">
+        <span class="flex items-center gap-2">📱 (21) 98333-5443</span>
+        <span class="flex items-center gap-2">✉️ E-mail</span>
+        <span class="flex items-center gap-2">📸 @poderioaudiovisual</span>
+        <span class="flex items-center gap-2">🌐 poderioaudiovisual.com.br</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
