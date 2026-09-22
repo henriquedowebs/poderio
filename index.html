@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pode Rio Audiovisual - Wireframe Estrutural</title>
+  <title>Pode Rio Audiovisual - Produção Estratégica</title>
 
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
 
   <style>
     /* Lo-fi Wireframe — design tokens */
     :root {
-      /* color */
       --color-bg: #fafafa;
       --color-surface: #ffffff;
       --color-surface-strong: #f0f0f0;
@@ -20,25 +19,19 @@
       --color-text-muted: #7a7a7a;
       --color-primary: #6b6b6b;
       --color-accent: #ff5a36;
-      /* Laranja conforme Hero CTA */
       --color-placeholder: #cfcfcf;
-      /* radius */
       --radius-sm: 2px;
       --radius-md: 3px;
       --radius-lg: 4px;
       --radius-pill: 999px;
-      /* font */
       --font-sans: 'Helvetica Neue', Arial, sans-serif;
-      /* space */
       --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
       --space-4: 16px;
       --space-6: 24px;
       --space-8: 32px;
-      /* ease */
-      --ease-standard: ease;
-      /* extra */
+      --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
       --dashed-outline: 1.5px dashed var(--color-border);
       --x-image-pattern: none;
       --sketch-jitter: rotate(-0.2deg);
@@ -49,18 +42,33 @@
       color: var(--color-text);
       font-family: var(--font-sans);
       background: var(--color-bg);
+      overflow-x: hidden;
     }
 
+    /* Scroll Reveals */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s var(--ease-standard);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Navigation */
     .nav {
       display: flex;
       gap: var(--space-4);
       align-items: center;
       padding: var(--space-3) var(--space-6);
-      background: var(--color-surface);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
       border-bottom: var(--dashed-outline);
       justify-content: space-between;
     }
 
+    /* Buttons */
     .btn {
       font: 600 1rem/1 var(--font-sans);
       color: var(--color-text);
@@ -69,7 +77,7 @@
       background: var(--color-surface-strong);
       border: var(--dashed-outline);
       cursor: pointer;
-      transition: background .15s var(--ease-standard);
+      transition: all 0.2s var(--ease-standard);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -78,10 +86,11 @@
 
     .btn:hover {
       background: #e6e6e6;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
     }
 
     .btn:active {
-      background: #dedede;
       transform: translateY(1px);
     }
 
@@ -93,6 +102,7 @@
 
     .btn--primary:hover {
       background: #e65130;
+      box-shadow: 0 10px 15px -3px rgba(255,90,54,0.3);
     }
 
     .btn--outline {
@@ -105,6 +115,7 @@
       background: rgba(255, 255, 255, 0.1);
     }
 
+    /* Cards */
     .card {
       background: var(--color-surface);
       color: var(--color-text);
@@ -112,6 +123,11 @@
       border: var(--dashed-outline);
       border-radius: var(--radius-md);
       position: relative;
+      transition: transform 0.3s var(--ease-standard), box-shadow 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
     }
 
     .img-placeholder {
@@ -137,9 +153,7 @@
       right: 0;
       bottom: 0;
       z-index: 1;
-      background: var(--x-image-pattern);
       background-color: #333;
-      /* Fundo escuro */
       border-bottom: var(--dashed-outline);
       display: flex;
       align-items: flex-end;
@@ -147,19 +161,36 @@
       padding: 20px;
     }
 
+    /* Accordion */
     .accordion {
       border: var(--dashed-outline);
       border-radius: var(--radius-sm);
       margin-bottom: 10px;
       background: var(--color-surface);
+      overflow: hidden;
+      transition: background 0.3s;
     }
-
+    .accordion:hover {
+      background: #fafafa;
+    }
     .accordion-header {
-      padding: 15px 20px;
+      padding: 20px;
       font-weight: bold;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .accordion-content {
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 0.4s var(--ease-standard), opacity 0.4s ease, padding 0.4s ease;
+    }
+    .accordion-content.open {
+      max-height: 200px;
+      opacity: 1;
+      padding-bottom: 20px;
     }
 
     .sketchy {
@@ -170,83 +201,82 @@
 
 <body class="antialiased">
 
-  <!-- Header Removido na estrutura anterior, mas mantido um mínimo para logo -->
-  <header class="nav sticky top-0 z-50">
+  <!-- Header Funcional -->
+  <header class="nav sticky top-0 z-50 transition-shadow" id="mainHeader">
     <div class="font-bold text-xl tracking-tighter">PODE RIO</div>
+    
+    <nav class="hidden md:flex gap-8 text-sm font-semibold">
+      <a href="#solucao" class="hover:text-[var(--color-accent)] transition">A Solução</a>
+      <a href="#especialidades" class="hover:text-[var(--color-accent)] transition">Especialidades</a>
+      <a href="#metodo" class="hover:text-[var(--color-accent)] transition">O Método</a>
+      <a href="#portfolio" class="hover:text-[var(--color-accent)] transition">Portfólio</a>
+      <a href="#faq" class="hover:text-[var(--color-accent)] transition">FAQ</a>
+    </nav>
+
+    <a href="#contato" class="btn btn--primary text-sm px-5 py-2 !gap-2 hidden sm:flex">
+      Fazer Orçamento
+    </a>
   </header>
 
   <main>
-    <!-- 1. Hero Section (Primeira Dobra) -->
+    <!-- 1. Hero Section -->
     <section class="relative min-h-screen flex flex-col justify-center items-center text-center p-6 overflow-hidden">
-      <!-- Fundo (Background): Vídeo showreel com overlay escuro -->
       <div class="hero-bg-placeholder">
-        <span class="text-white/50 text-sm border border-white/30 px-3 py-1 bg-black/40">[ Fundo: Vídeo Showreel +
-          Overlay Escuro 60% ]</span>
+        <span class="text-white/50 text-sm border border-white/30 px-3 py-1 bg-black/40 rounded">[ Fundo: Vídeo Showreel 15-30s + Overlay Escuro 60% ]</span>
       </div>
 
-      <!-- Conteúdo Centralizado -->
-      <div class="relative z-10 max-w-4xl mx-auto space-y-6 sketchy">
+      <div class="relative z-10 max-w-4xl mx-auto space-y-6 sketchy reveal">
         <h1 class="text-5xl md:text-7xl font-bold text-white tracking-tight leading-tight">
-          Produção Audiovisual <span
-            class="text-[var(--color-accent)] underline decoration-dashed underline-offset-8">Ágil</span> para Marcas
+          <span class="text-[var(--color-accent)] underline decoration-dashed underline-offset-8">Audiovisual Estratégico</span> com qualidade
         </h1>
         <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto font-medium">
-          Vídeos corporativos e coberturas de eventos com qualidade cinematográfica e entrega rápida.
+          Da previsibilidade do roteiro ao máximo aproveitamento do seu conteúdo nas redes sociais.
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-          <!-- CTA Principal -->
-          <button class="btn btn--primary text-lg px-8 py-4">
+          <a href="#contato" class="btn btn--primary text-lg px-8 py-4">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
             </svg>
             Falar com um Especialista
-          </button>
-          <!-- Secundário -->
-          <button class="btn btn--outline text-lg px-8 py-4">Ver Portfólio</button>
+          </a>
+          <a href="#portfolio" class="btn btn--outline text-lg px-8 py-4">Ver Portfólio</a>
         </div>
       </div>
     </section>
 
     <!-- 2. Seção de Dores & Solução -->
-    <section class="py-24 px-6 max-w-7xl mx-auto">
+    <section id="solucao" class="py-24 px-6 max-w-7xl mx-auto reveal">
       <div class="grid md:grid-cols-2 gap-12 items-center">
-        <!-- Coluna Esquerda -->
         <div class="space-y-6">
-          <h2 class="text-4xl font-bold leading-tight">Não espere semanas para o vídeo ir ao ar!</h2>
+          <h2 class="text-4xl font-bold leading-tight">Chega de retrabalho, surpresas e captações desperdiçadas.</h2>
           <p class="text-lg text-[var(--color-text-muted)]">
-            Sabemos que no mundo dos negócios e das redes sociais, o timing é tudo. Conteúdos demorados perdem o calor
-            do momento e engajamento.
+            Sabemos que gravar sem direcionamento gera insegurança, conteúdos que não conectam e material que morre no HD. Nós resolvemos isso com inteligência e planejamento.
           </p>
         </div>
-        <!-- Coluna Direita -->
         <div class="space-y-8">
-          <div class="img-placeholder rounded-[var(--radius-lg)] shadow-[8px_8px_0_0_#cfcfcf] h-64">
-            [ Foto/Vídeo Curto: Making Of da equipe em ação ]
+          <div class="img-placeholder rounded-[var(--radius-lg)] shadow-[8px_8px_0_0_#cfcfcf] h-64 hover:scale-[1.02] transition-transform">
+            [ Foto/Vídeo Curto: Making Of de direção no set ]
           </div>
           <ul class="space-y-6">
-            <li class="flex gap-4 items-start">
-              <span class="text-2xl">⚡</span>
+            <li class="flex gap-4 items-start reveal">
+              <span class="text-2xl">🎯</span>
               <div>
-                <strong class="text-lg block">Edição Expressa</strong>
-                <span class="text-[var(--color-text-muted)]">Seu conteúdo editado e finalizado em tempo recorde para não
-                  perder o hype.</span>
+                <strong class="text-lg block">Previsibilidade Total</strong>
+                <span class="text-[var(--color-text-muted)]">Você aprova tudo antes de ligarmos a câmera.</span>
               </div>
             </li>
-            <li class="flex gap-4 items-start">
-              <span class="text-2xl">🎥</span>
+            <li class="flex gap-4 items-start reveal delay-100">
+              <span class="text-2xl">🎬</span>
               <div>
-                <strong class="text-lg block">Qualidade Impecável</strong>
-                <span class="text-[var(--color-text-muted)]">Agilidade não significa perder a estética. Entregamos
-                  material com linguagem de cinema.</span>
+                <strong class="text-lg block">Direção Segura</strong>
+                <span class="text-[var(--color-text-muted)]">Cuidamos dos porta-vozes para uma comunicação natural.</span>
               </div>
             </li>
-            <li class="flex gap-4 items-start">
-              <span class="text-2xl">🤝</span>
+            <li class="flex gap-4 items-start reveal delay-200">
+              <span class="text-2xl">📱</span>
               <div>
-                <strong class="text-lg block">Atendimento Humanizado</strong>
-                <span class="text-[var(--color-text-muted)]">Zero burocracia. Entendemos a sua necessidade e resolvemos
-                  o problema da sua marca com agilidade.</span>
+                <strong class="text-lg block">Aproveitamento Máximo</strong>
+                <span class="text-[var(--color-text-muted)]">Uma diária rende o material principal e pílulas para as redes.</span>
               </div>
             </li>
           </ul>
@@ -254,222 +284,332 @@
       </div>
     </section>
 
-    <!-- 3. Nossas Especialidades (Serviços) -->
-    <section class="py-24 px-6 bg-[var(--color-surface)] border-y border-dashed border-[var(--color-border)]">
+    <!-- 3. Nossas Especialidades -->
+    <section id="especialidades" class="py-24 px-6 bg-[var(--color-surface)] border-y border-dashed border-[var(--color-border)]">
       <div class="max-w-7xl mx-auto">
-        <h2 class="text-4xl font-bold text-center mb-16">Como transformamos a comunicação da sua empresa</h2>
+        <h2 class="text-4xl font-bold text-center mb-16 reveal">Como transformamos a comunicação da sua empresa</h2>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          <!-- Card 1 -->
-          <div class="card flex flex-col h-full">
-            <div class="img-placeholder h-40 mb-6">[ Foto: Vídeos Institucionais ]</div>
+          <!-- Cards -->
+          <div class="card flex flex-col h-full reveal">
+            <div class="img-placeholder h-40 mb-6 rounded">[ Foto: Institucionais ]</div>
             <h3 class="text-xl font-bold mb-3">Vídeos Institucionais</h3>
-            <p class="text-[var(--color-text-muted)] text-sm flex-1">Fortaleça a imagem do seu negócio apresentando seus
-              valores e estrutura de forma profissional e cativante.</p>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Fortaleça a imagem do seu negócio apresentando seus valores e estrutura com narrativa alinhada.</p>
           </div>
-          <!-- Card 2 -->
-          <div class="card flex flex-col h-full">
-            <div class="img-placeholder h-40 mb-6">[ Foto: Coberturas de Eventos ]</div>
+          <div class="card flex flex-col h-full reveal delay-100">
+            <div class="img-placeholder h-40 mb-6 rounded">[ Foto: Eventos ]</div>
             <h3 class="text-xl font-bold mb-3">Coberturas de Eventos</h3>
-            <p class="text-[var(--color-text-muted)] text-sm flex-1">Registramos palestras, congressos e
-              confraternizações captando os momentos-chave e o networking.</p>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Registramos o essencial do seu evento, gerando não apenas o aftermovie, mas cortes para o ano todo.</p>
           </div>
-          <!-- Card 3 -->
-          <div class="card flex flex-col h-full">
-            <div class="img-placeholder h-40 mb-6">[ Gif/Vídeo: Ativação de Marcas ]</div>
+          <div class="card flex flex-col h-full reveal delay-200">
+            <div class="img-placeholder h-40 mb-6 rounded">[ Gif: Ativação ]</div>
             <h3 class="text-xl font-bold mb-3">Ativação de Marcas</h3>
-            <p class="text-[var(--color-text-muted)] text-sm flex-1">Conteúdo dinâmico e focado em engajamento, ideal
-              para lançamentos e interações diretas com seu público.</p>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Conteúdo dinâmico e focado em engajamento para impactar e converter seu público nas redes.</p>
           </div>
-          <!-- Card 4 -->
-          <div class="card flex flex-col h-full">
-            <div class="img-placeholder h-40 mb-6">[ Foto: Mesa de Corte Lives ]</div>
+          <div class="card flex flex-col h-full reveal delay-300">
+            <div class="img-placeholder h-40 mb-6 rounded">[ Foto: Lives ]</div>
             <h3 class="text-xl font-bold mb-3">Transmissão ao Vivo</h3>
-            <p class="text-[var(--color-text-muted)] text-sm flex-1">Conectamos sua marca em tempo real com qualidade
-              impecável de áudio e vídeo, sem quedas ou imprevistos.</p>
+            <p class="text-[var(--color-text-muted)] text-sm flex-1">Conectamos sua marca em tempo real com segurança, redundância e qualidade impecável.</p>
           </div>
-        </div>
-
-        <div class="text-center">
-          <button class="btn btn--primary px-8 py-3">Qual formato sua empresa precisa agora?</button>
         </div>
       </div>
     </section>
 
-    <!-- 4. Seção de Diferencial (UVP) -->
-    <section
-      class="py-24 px-6 bg-[#2a2a2a] text-white border-b border-dashed border-[var(--color-border)] text-center relative overflow-hidden">
-      <!-- Elemento Visual Fundo -->
-      <div class="absolute inset-0 opacity-10 flex items-center justify-center pointer-events-none">
-        <div class="text-[20rem] font-bold">24H</div>
+    <!-- 4. Os 5 Pilares do Método -->
+    <section id="metodo" class="py-24 px-6 bg-[#2a2a2a] text-white border-b border-dashed border-[var(--color-border)] text-center relative overflow-hidden">
+      <div class="absolute inset-0 opacity-5 flex items-center justify-center pointer-events-none">
+        <div class="text-[12rem] md:text-[20rem] font-bold tracking-tighter leading-none whitespace-nowrap">O MÉTODO</div>
       </div>
 
-      <div class="relative z-10 max-w-5xl mx-auto sketchy">
-        <h2 class="text-5xl md:text-6xl font-black mb-6 tracking-tighter">ENTREGA RÁPIDA. SEU VÍDEO PRONTO EM ATÉ 24H.
-        </h2>
-        <p class="text-xl text-gray-300 max-w-3xl mx-auto mb-16">Nosso maior compromisso é com a sua urgência.
-          Trabalhamos com um fluxo otimizado em 5 etapas para garantir excelência no menor tempo do mercado.</p>
+      <div class="relative z-10 max-w-7xl mx-auto sketchy">
+        <h2 class="text-4xl md:text-5xl font-black mb-6 tracking-tighter reveal">Muito além do play: Conheça nosso método</h2>
+        <p class="text-xl text-gray-400 max-w-3xl mx-auto mb-16 reveal">Organização e inteligência para garantir que sua produção gere resultados reais.</p>
 
-        <!-- Timeline Passo a Passo -->
-        <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-4">
-          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
-            <div
-              class="w-8 h-8 bg-[var(--color-accent)] text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
-              1</div>
-            <strong class="block mb-2">Briefing</strong>
-            <span class="text-sm text-gray-400">Entendemos sua necessidade a fundo.</span>
+        <!-- Grid Responsivo de 5 Colunas -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 text-left mb-8">
+          
+          <div class="p-6 border border-dashed border-gray-600 bg-gray-800 rounded-md hover:-translate-y-2 transition-transform duration-300 reveal">
+            <div class="text-3xl mb-4 text-[var(--color-accent)] font-bold">01</div>
+            <strong class="block mb-2 text-lg">Alinhamento Inicial</strong>
+            <span class="text-sm text-gray-400">Imersão total na sua marca antes de ligar as câmeras. Alinhamos objetivos e expectativas.</span>
           </div>
-          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
 
-          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
-            <div
-              class="w-8 h-8 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
-              2</div>
-            <strong class="block mb-2">Planejamento</strong>
-            <span class="text-sm text-gray-400">Equipe e equipamentos ideais.</span>
+          <div class="p-6 border border-dashed border-gray-600 bg-gray-800 rounded-md hover:-translate-y-2 transition-transform duration-300 reveal delay-100">
+            <div class="text-3xl mb-4 text-[var(--color-accent)] font-bold">02</div>
+            <strong class="block mb-2 text-lg">Roteiro e Storyboard</strong>
+            <span class="text-sm text-gray-400">Previsibilidade do início ao fim. Você aprova o conceito visual e a narrativa antes da gravação.</span>
           </div>
-          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
 
-          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
-            <div
-              class="w-8 h-8 bg-gray-600 text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
-              3</div>
-            <strong class="block mb-2">Captação</strong>
-            <span class="text-sm text-gray-400">Ação no dia do evento.</span>
+          <div class="p-6 border border-dashed border-gray-600 bg-gray-800 rounded-md hover:-translate-y-2 transition-transform duration-300 reveal delay-200">
+            <div class="text-3xl mb-4 text-[var(--color-accent)] font-bold">03</div>
+            <strong class="block mb-2 text-lg">Direção de Cenas</strong>
+            <span class="text-sm text-gray-400">Condução no set para deixar executivos e porta-vozes seguros, garantindo comunicação natural.</span>
           </div>
-          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
 
-          <div
-            class="flex-1 w-full p-4 border border-dashed border-[var(--color-accent)] bg-gray-800 rounded-md relative -mt-2">
-            <div
-              class="w-10 h-10 bg-[var(--color-accent)] text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto shadow-[0_0_15px_var(--color-accent)]">
-              4</div>
-            <strong class="block mb-2 text-[var(--color-accent)]">Edição Expressa</strong>
-            <span class="text-sm text-gray-400">Material direto para ilha de edição.</span>
+          <div class="p-6 border border-dashed border-gray-600 bg-gray-800 rounded-md hover:-translate-y-2 transition-transform duration-300 reveal delay-300">
+            <div class="text-3xl mb-4 text-[var(--color-accent)] font-bold">04</div>
+            <strong class="block mb-2 text-lg">Múltiplos Formatos</strong>
+            <span class="text-sm text-gray-400">Planejamos o shoot para gerar o conteúdo principal e desmembrá-lo em pílulas para as redes.</span>
           </div>
-          <div class="hidden md:block w-8 h-px bg-gray-600 mt-8"></div>
 
-          <div class="flex-1 w-full p-4 border border-dashed border-gray-600 bg-gray-800 rounded-md">
-            <div
-              class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mb-3 mx-auto">
-              5</div>
-            <strong class="block mb-2 text-green-400">Entrega Final</strong>
-            <span class="text-sm text-gray-400">Link seguro no Google Drive.</span>
+          <div class="p-6 border border-dashed border-[var(--color-accent)] bg-gray-900 rounded-md hover:-translate-y-2 transition-transform duration-300 reveal delay-400 shadow-[0_0_15px_rgba(255,90,54,0.1)]">
+            <div class="text-3xl mb-4 text-[var(--color-accent)] font-bold">05</div>
+            <strong class="block mb-2 text-lg">Entrega Expressa</strong>
+            <span class="text-sm text-gray-400">Agilidade quando o seu projeto precisa de prioridade total com fluxos de edição acelerados.</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 5. Social Proof / Portfólio -->
-    <section class="py-24 px-6 max-w-7xl mx-auto">
-      <div class="text-center mb-16">
+    <section id="portfolio" class="py-24 px-6 max-w-7xl mx-auto">
+      <div class="text-center mb-16 reveal">
         <h2 class="text-4xl font-bold mb-4">Resultados que falam por si.</h2>
-        <p class="text-xl text-[var(--color-text-muted)]">Aperte o play e veja como grandes marcas já vestiram histórias
-          de impacto.</p>
+        <p class="text-xl text-[var(--color-text-muted)]">Aperte o play e veja as narrativas de impacto que já produzimos.</p>
       </div>
 
-      <!-- Grid de Vídeos (2x2) -->
+      <!-- Grid de Vídeos com interação de Modal -->
       <div class="grid md:grid-cols-2 gap-8">
-        <div class="img-placeholder aspect-video relative group cursor-pointer">
+        <div class="img-placeholder aspect-video relative group cursor-pointer reveal rounded overflow-hidden" onclick="openLightbox('Vídeo 1')">
           [ Thumbnail Vídeo 1 ]
-          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
-            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
-              <div
-                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
-              </div>
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition duration-300 flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <div class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-accent)] border-b-8 border-b-transparent ml-1"></div>
             </div>
           </div>
         </div>
-        <div class="img-placeholder aspect-video relative group cursor-pointer">
+        <div class="img-placeholder aspect-video relative group cursor-pointer reveal delay-100 rounded overflow-hidden" onclick="openLightbox('Vídeo 2')">
           [ Thumbnail Vídeo 2 ]
-          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
-            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
-              <div
-                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
-              </div>
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition duration-300 flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <div class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-accent)] border-b-8 border-b-transparent ml-1"></div>
             </div>
           </div>
         </div>
-        <div class="img-placeholder aspect-video relative group cursor-pointer">
+        <div class="img-placeholder aspect-video relative group cursor-pointer reveal rounded overflow-hidden" onclick="openLightbox('Vídeo 3')">
           [ Thumbnail Vídeo 3 ]
-          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
-            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
-              <div
-                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
-              </div>
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition duration-300 flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <div class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-accent)] border-b-8 border-b-transparent ml-1"></div>
             </div>
           </div>
         </div>
-        <div class="img-placeholder aspect-video relative group cursor-pointer">
+        <div class="img-placeholder aspect-video relative group cursor-pointer reveal delay-100 rounded overflow-hidden" onclick="openLightbox('Vídeo 4')">
           [ Thumbnail Vídeo 4 ]
-          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition flex items-center justify-center">
-            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg">
-              <div
-                class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-text)] border-b-8 border-b-transparent ml-1">
-              </div>
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition duration-300 flex items-center justify-center">
+            <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+              <div class="w-0 h-0 border-t-8 border-t-transparent border-l-[16px] border-l-[var(--color-accent)] border-b-8 border-b-transparent ml-1"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. FAQ (Dúvidas Frequentes) -->
-    <section class="py-24 px-6 bg-[var(--color-surface)] border-t border-dashed border-[var(--color-border)]">
-      <div class="max-w-5xl mx-auto grid md:grid-cols-5 gap-12 items-start">
-        <!-- Visual de Apoio -->
-        <div class="md:col-span-2">
-          <div class="img-placeholder h-full min-h-[400px] sticky top-24">
-            [ Foto: Equipe conversando com cliente transmitindo confiança ]
+    <!-- 6. FAQ -->
+    <section id="faq" class="py-24 px-6 bg-[var(--color-surface)] border-t border-dashed border-[var(--color-border)]">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-5 gap-12 items-start">
+        <div class="md:col-span-2 reveal">
+          <div class="img-placeholder h-full min-h-[400px] sticky top-24 rounded-lg">
+            [ Foto: Cliente conferindo monitor no set ]
           </div>
         </div>
 
-        <!-- Accordion FAQ -->
         <div class="md:col-span-3">
-          <h2 class="text-3xl font-bold mb-8">Dúvidas Frequentes</h2>
+          <h2 class="text-3xl font-bold mb-8 reveal">Dúvidas Frequentes</h2>
 
-          <div class="accordion">
-            <div class="accordion-header">Qual o prazo médio de edição de vídeo? <span>+</span></div>
-          </div>
-          <div class="accordion">
-            <div class="accordion-header">Quanto custa para produzir um vídeo corporativo? <span>+</span></div>
-          </div>
-          <div class="accordion">
-            <div class="accordion-header">Qual a diferença entre produtora e freelancer? <span>+</span></div>
-          </div>
-          <div class="accordion">
-            <div class="accordion-header">O que está incluído na produção audiovisual? <span>+</span></div>
-          </div>
-          <div class="accordion">
-            <div class="accordion-header">Como é feita a entrega do material final? <span>+</span></div>
-          </div>
-          <div class="accordion">
-            <div class="accordion-header">Vocês captam áudio profissional no local? <span>+</span></div>
+          <!-- Interação JS no Accordion -->
+          <div class="space-y-4">
+            <div class="accordion reveal">
+              <div class="accordion-header" onclick="toggleFaq(this)" aria-expanded="false">
+                Qual o prazo médio de edição de vídeo? 
+                <span class="icon text-xl text-[var(--color-accent)] transition-transform duration-300">+</span>
+              </div>
+              <div class="accordion-content px-5 text-sm text-[var(--color-text-muted)]">
+                O prazo de edição varia de acordo com a complexidade do vídeo e o volume de entregas. Nossa equipe avalia cada projeto individualmente para estruturar um cronograma ágil e realista para a sua demanda.
+              </div>
+            </div>
+
+            <div class="accordion reveal">
+              <div class="accordion-header" onclick="toggleFaq(this)" aria-expanded="false">
+                Quanto custa para produzir um vídeo corporativo? 
+                <span class="icon text-xl text-[var(--color-accent)] transition-transform duration-300">+</span>
+              </div>
+              <div class="accordion-content px-5 text-sm text-[var(--color-text-muted)]">
+                O valor varia de acordo com a complexidade do projeto. No entanto, elaboramos orçamentos sob medida que garantem o melhor custo-benefício para a sua empresa. Fale com a gente!
+              </div>
+            </div>
+
+            <div class="accordion reveal">
+              <div class="accordion-header" onclick="toggleFaq(this)" aria-expanded="false">
+                Qual a diferença entre uma produtora e um freelancer? 
+                <span class="icon text-xl text-[var(--color-accent)] transition-transform duration-300">+</span>
+              </div>
+              <div class="accordion-content px-5 text-sm text-[var(--color-text-muted)]">
+                Ao contratar a Pode Rio, você tem a segurança de uma estrutura completa, equipe especialista multidisciplinar, backup de arquivos e gestão de projetos que garante os prazos.
+              </div>
+            </div>
+
+            <div class="accordion reveal">
+              <div class="accordion-header" onclick="toggleFaq(this)" aria-expanded="false">
+                O que está incluído na produção audiovisual? 
+                <span class="icon text-xl text-[var(--color-accent)] transition-transform duration-300">+</span>
+              </div>
+              <div class="accordion-content px-5 text-sm text-[var(--color-text-muted)]">
+                Atuamos de ponta a ponta: atendimento, briefing, captação profissional 4K, ilha de edição expressa e finalização de cor e som.
+              </div>
+            </div>
+
+            <div class="accordion reveal">
+              <div class="accordion-header" onclick="toggleFaq(this)" aria-expanded="false">
+                Como é feita a entrega do material final? 
+                <span class="icon text-xl text-[var(--color-accent)] transition-transform duration-300">+</span>
+              </div>
+              <div class="accordion-content px-5 text-sm text-[var(--color-text-muted)]">
+                A entrega é 100% digital e segura. Disponibilizamos os vídeos em alta resolução no Google Drive, facilitando o download da sua equipe.
+              </div>
+            </div>
+
+            <div class="accordion reveal">
+              <div class="accordion-header" onclick="toggleFaq(this)" aria-expanded="false">
+                Vocês captam áudio profissional no local? 
+                <span class="icon text-xl text-[var(--color-accent)] transition-transform duration-300">+</span>
+              </div>
+              <div class="accordion-content px-5 text-sm text-[var(--color-text-muted)]">
+                Sim. A estratégia de áudio se adapta à sua realidade. Sabemos que gravar em um estúdio acústico exige técnicas diferentes de uma captação em ambiente externo, como uma fábrica ou obra. Entregamos a melhor qualidade sonora possível dimensionando os equipamentos corretos para cada cenário.
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- 7. Footer (Rodapé de Conversão) -->
-  <footer class="bg-[var(--color-text)] text-white py-20 px-6 border-t-[6px] border-[var(--color-accent)]">
-    <div class="max-w-4xl mx-auto text-center space-y-10 sketchy">
+  <!-- 7. Footer -->
+  <footer id="contato" class="bg-[var(--color-text)] text-white py-24 px-6 border-t-[6px] border-[var(--color-accent)]">
+    <div class="max-w-4xl mx-auto text-center space-y-10 sketchy reveal">
       <h2 class="text-4xl md:text-5xl font-bold">Pronto para dar o play no próximo projeto da sua empresa?</h2>
 
-      <button class="btn btn--primary text-xl px-12 py-5 mx-auto">
+      <button class="btn btn--primary text-xl px-12 py-5 mx-auto hover:scale-105 transition-transform duration-300">
         🚀 Solicitar Orçamento pelo WhatsApp
       </button>
 
-      <div
-        class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-gray-400 pt-8 border-t border-dashed border-gray-600">
-        <span class="flex items-center gap-2">📱 (21) 98333-5443</span>
-        <span class="flex items-center gap-2">✉️ E-mail</span>
-        <span class="flex items-center gap-2">📸 @poderioaudiovisual</span>
-        <span class="flex items-center gap-2">🌐 poderioaudiovisual.com.br</span>
+      <div class="flex flex-col md:flex-row justify-center items-center gap-6 md:gap-12 text-gray-400 pt-12 border-t border-dashed border-gray-600">
+        <a href="#" class="flex items-center gap-2 hover:text-white transition">📱 (21) 98333-5443</a>
+        <a href="#" class="flex items-center gap-2 hover:text-white transition">✉️ E-mail</a>
+        <a href="#" class="flex items-center gap-2 hover:text-white transition">📸 @poderioaudiovisual</a>
+        <a href="#" class="flex items-center gap-2 hover:text-white transition">🌐 poderioaudiovisual.com.br</a>
       </div>
     </div>
   </footer>
 
-</body>
+  <!-- Lightbox Modal para Vídeos -->
+  <div id="lightbox" class="fixed inset-0 bg-black/90 z-[100] hidden flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl font-light hover:text-[var(--color-accent)] transition">&times;</button>
+    <div class="w-full max-w-5xl aspect-video bg-gray-900 flex items-center justify-center border border-dashed border-gray-600 shadow-2xl scale-95 transition-transform duration-300" id="lightboxContent">
+      <span class="text-gray-500 font-bold tracking-widest uppercase" id="lightboxTitle">[ Player embutido do Vimeo / YouTube ]</span>
+    </div>
+  </div>
 
+  <!-- Scripts Interativos -->
+  <script>
+    // 1. Lógica do Accordion FAQ
+    function toggleFaq(element) {
+      const content = element.nextElementSibling;
+      const icon = element.querySelector('.icon');
+      const isExpanded = element.getAttribute('aria-expanded') === 'true';
+      
+      // Fecha todos os outros antes de abrir o atual (opcional)
+      document.querySelectorAll('.accordion-content').forEach(el => {
+        if(el !== content) el.classList.remove('open');
+      });
+      document.querySelectorAll('.accordion-header').forEach(el => {
+        if(el !== element) {
+          el.setAttribute('aria-expanded', 'false');
+          el.querySelector('.icon').style.transform = 'rotate(0deg)';
+          el.querySelector('.icon').textContent = '+';
+        }
+      });
+
+      // Alterna o atual
+      if (isExpanded) {
+        content.classList.remove('open');
+        element.setAttribute('aria-expanded', 'false');
+        icon.style.transform = 'rotate(0deg)';
+        icon.textContent = '+';
+      } else {
+        content.classList.add('open');
+        element.setAttribute('aria-expanded', 'true');
+        icon.style.transform = 'rotate(180deg)';
+        // timeout sutil para trocar o icon no meio do giro
+        setTimeout(() => icon.textContent = '−', 150); 
+      }
+    }
+
+    // 2. Lightbox Modal
+    const lightbox = document.getElementById('lightbox');
+    const lightboxContent = document.getElementById('lightboxContent');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+
+    function openLightbox(title) {
+      lightboxTitle.innerText = `[ Play no ${title} ]`;
+      lightbox.classList.remove('hidden');
+      // Força reflow para animação rodar
+      void lightbox.offsetWidth;
+      lightbox.classList.remove('opacity-0');
+      lightboxContent.classList.remove('scale-95');
+      document.body.style.overflow = 'hidden'; // Evita scroll do fundo
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add('opacity-0');
+      lightboxContent.classList.add('scale-95');
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 300);
+    }
+
+    // Fechar lightbox ao clicar fora do player
+    lightbox.addEventListener('click', (e) => {
+      if(e.target === lightbox) closeLightbox();
+    });
+    
+    // Fechar lightbox com tecla ESC
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        closeLightbox();
+      }
+    });
+
+    // 3. Scroll Reveals com Intersection Observer
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target); // Anima apenas 1 vez
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach((el) => {
+      observer.observe(el);
+    });
+
+    // 4. Header Shadow no Scroll
+    const header = document.getElementById('mainHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header.classList.add('shadow-md');
+      } else {
+        header.classList.remove('shadow-md');
+      }
+    });
+  </script>
+</body>
 </html>
